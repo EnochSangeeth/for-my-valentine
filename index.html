@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Forever Valentine ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-red: #590d22;
+            --glass: rgba(255, 255, 255, 0.2);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background: linear-gradient(-45deg, #ffccd5, #ffb3c1, #ff8fa3, #ff4d6d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden; color: var(--dark-red);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            width: 90%; max-width: 414px; /* iPhone 11 Pro Max focus */
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 35px;
+            padding: 30px 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            text-align: center; z-index: 10;
+        }
+
+        /* --- STAGE 1: ENVELOPE --- */
+        .envelope-wrapper { cursor: pointer; text-align: center; }
+        .envelope {
+            position: relative; width: 260px; height: 160px;
+            background: #c9184a; border-radius: 0 0 10px 10px;
+            margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .envelope::before {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-top: 90px solid #a4133c;
+            border-left: 130px solid transparent; border-right: 130px solid transparent;
+            transform-origin: top; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2;
+        }
+        .opened.envelope::before { transform: rotateX(180deg); }
+        .heart-seal {
+            position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
+            color: white; font-size: 30px; z-index: 3; animation: heartbeat 1.5s infinite;
+        }
+
+        /* --- STAGE 2: THE LETTER --- */
+        #letter-text {
+            font-family: 'Dancing Script', cursive; font-size: 1.4rem;
+            line-height: 1.4; color: #4a0416; text-align: left; margin-bottom: 20px;
+        }
+
+        /* --- STAGE 3: THE QUESTION --- */
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px; }
+        .btn-yes { 
+            background: #2dce89; color: white; border: none; padding: 16px 40px; 
+            border-radius: 50px; font-weight: bold; font-size: 1.1rem; 
+            cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(45, 206, 137, 0.3);
+        }
+        .btn-no { 
+            background: transparent; color: var(--dark-red); border: 2px solid var(--dark-red); 
+            padding: 10px 25px; border-radius: 50px; margin-top: 20px; cursor: pointer;
+        }
+
+        /* --- STAGE 4: MEMORY LANE --- */
+        .memory-reel {
+            display: flex; overflow-x: auto; gap: 15px; padding: 10px 5px;
+            scroll-snap-type: x mandatory; scrollbar-width: none;
+        }
+        .memory-reel::-webkit-scrollbar { display: none; }
+        .polaroid {
+            flex: 0 0 160px; scroll-snap-align: center;
+            background: white; padding: 8px 8px 30px 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transform: rotate(var(--r)); transition: 0.3s;
+        }
+        .polaroid img { width: 100%; height: 160px; object-fit: cover; }
+        .polaroid:hover { transform: rotate(0deg) scale(1.05); z-index: 50; }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes heartbeat { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.2); } }
+
+        .bg-heart { position: absolute; color: rgba(255, 255, 255, 0.5); pointer-events: none; animation: floatUp 6s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) scale(0.5); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="step-1" class="envelope-wrapper">
+        <h2 style="font-family: 'Playfair Display'; color: #800e13;">LOVE MAIL</h2>
+        <div class="envelope" id="env">
+            <div class="heart-seal">❤️</div>
+        </div>
+        <p style="margin-top: 30px; font-weight: 600; color: #800e13;">TAP TO OPEN</p>
+    </div>
+
+    <div id="step-2" class="glass-card hidden fade-in">
+        <div id="letter-text"></div>
+        <button onclick="showQuestion()" class="btn-yes" style="font-size: 0.9rem; padding: 10px 25px;">Read More...</button>
+    </div>
+
+    <div id="step-3" class="glass-card hidden fade-in">
+        <img src="https://media.tenor.com/f1v3S9sSgx4AAAAC/annie-paws-vibe.gif" width="100" style="margin-bottom: 10px;">
+        <h1>Will you be my Valentine?</h1>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <button id="yes-btn" class="btn-yes">YES!</button>
+            <button id="no-btn" class="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="step-4" class="glass-card hidden fade-in" style="padding-top: 20px;">
+        <h1 style="font-size: 2rem; margin-bottom: 0;">I Love You! ❤️</h1>
+        <p style="font-style: italic; font-size: 0.8rem; margin-bottom: 15px;">Swipe through our memories...</p>
+        
+        <div class="memory-reel">
+            <div class="polaroid" style="--r: -3deg;"><img src="img1.jpg"></div>
+            <div class="polaroid" style="--r: 2deg;"><img src="img2.jpg"></div>
+            <div class="polaroid" style="--r: -2deg;"><img src="img3.jpg"></div>
+            <div class="polaroid" style="--r: 4deg;"><img src="img4.jpg"></div>
+            <div class="polaroid" style="--r: -4deg;"><img src="img5.jpg"></div>
+            <div class="polaroid" style="--r: 1deg;"><img src="img6.jpg"></div>
+        </div>
+
+        <div style="border-radius: 20px; overflow: hidden; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 2px solid white;">
+            <iframe width="100%" height="160" src="https://www.youtube.com/embed/SNta8nF3LAY?autoplay=1" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+        </div>
+        <p style="font-family: 'Dancing Script'; font-size: 1.2rem; margin-top: 15px;">"The best part of 2026 is you."</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const noPhrases = ["No", "Are you sure? 🥺", "Really sure??", "Think again!", "Please? :(", "Just click Yes! ❤️"];
+        let noCount = 0;
+
+        document.getElementById('step-1').addEventListener('click', () => {
+            document.getElementById('env').classList.add('opened');
+            setTimeout(() => {
+                document.getElementById('step-1').classList.add('hidden');
+                document.getElementById('step-2').classList.remove('hidden');
+                typeLetter();
+            }, 800);
+        });
+
+        function typeLetter() {
+            const text = "Every moment with you feels like a dream I never want to wake up from. You make my world so much brighter, and I am so grateful to have you in my life. \n\nSince this is our first Valentine's Day together, I wanted to ask you something special...";
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    document.getElementById("letter-text").innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++; setTimeout(type, 35);
+                }
+            }
+            type();
+        }
+
+        function showQuestion() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+        }
+
+        document.getElementById('no-btn').addEventListener('click', () => {
+            noCount++;
+            document.getElementById('no-btn').innerText = noPhrases[Math.min(noCount, noPhrases.length - 1)];
+            document.getElementById('yes-btn').style.transform = `scale(${1 + (noCount * 0.45)})`;
+        });
+
+        document.getElementById('yes-btn').addEventListener('click', () => {
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.remove('hidden');
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        });
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(spawnHeart, 500);
+    </script>
+</body>
+</html>
